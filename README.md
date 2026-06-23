@@ -1,36 +1,38 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Data engineering portfolio
 
-## Getting Started
+A responsive portfolio for a data engineer and analytics professional. It uses the Next.js App Router, Server Components by default, local MDX articles, typed content, accessible form validation, a deterministic system font stack, and a lightweight animated particle-wave prototype.
 
-First, run the development server:
+## Requirements
+
+- Node.js 24 LTS
+- pnpm 11.8.0
+
+## Commands
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
+pnpm install
 pnpm dev
-# or
-bun dev
+pnpm format:check
+pnpm lint
+pnpm typecheck
+pnpm test
+pnpm build
+pnpm exec playwright install chromium
+pnpm test:e2e
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Personalization
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Replace the clearly marked sample content before publishing:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- `src/data/profile.ts`: email, social URLs, availability, metrics, and resume path
+- `src/data/experience.ts`: employers, dates, and verified responsibilities
+- `src/data/projects.ts`: verified project outcomes and optional links
+- `public/resume-placeholder.txt`: replace with an approved PDF resume
+- About-page portrait placeholder: replace with an approved optimized portrait
 
-## Learn More
+The contact delivery abstraction is in `src/lib/contact/delivery.ts`. It intentionally reports that delivery is unavailable until a provider is connected; it never claims to send production messages without an integration.
 
-To learn more about Next.js, take a look at the following resources:
+## Deployment
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+The project is ready for Vercel's zero-configuration Next.js deployment. Vercel supplies the production URL used for metadata, sitemap, and robots. A custom `NEXT_PUBLIC_SITE_URL` remains optional.

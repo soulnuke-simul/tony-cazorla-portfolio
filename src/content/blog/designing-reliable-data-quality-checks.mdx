@@ -1,0 +1,39 @@
+export const metadata = {
+  slug: "designing-reliable-data-quality-checks",
+  title: "Designing Reliable Data Quality Checks",
+  description:
+    "How to build checks that detect meaningful risk, identify ownership, and avoid becoming background noise.",
+  publishedAt: "2026-04-09",
+  readingTime: "6 min read",
+  category: "Data Quality",
+};
+
+Data quality programs often begin with a long list of generic checks. The list grows, alerts multiply, and trust still declines. Reliable checks begin with the decisions the data supports.
+
+## Define failure in business terms
+
+Completeness is not simply “no nulls.” A null becomes important when it blocks fulfillment, misstates revenue, or prevents a customer from being identified. Connect every critical rule to an operational consequence.
+
+```sql
+select
+  order_date,
+  count(*) as order_count,
+  sum(case when customer_id is null then 1 else 0 end) as missing_customer_ids
+from analytics.orders
+group by order_date
+having missing_customer_ids > greatest(order_count * 0.002, 5);
+```
+
+## Use layered checks
+
+Structural checks protect contracts. Statistical checks identify unexpected change. Reconciliation checks protect important totals. Each layer answers a different question, and combining them reduces blind spots.
+
+## Design the response with the rule
+
+A check is incomplete without severity, owner, evidence, and recovery guidance. If an alert cannot tell a responder what changed and where to begin, it is monitoring theater.
+
+## Review signal quality
+
+Track which alerts caused action, which were false positives, and which incidents were missed. Quality checks are products: they need owners, users, and iteration.
+
+The goal is not a perfect score. It is earlier detection of risks that matter and faster restoration of trustworthy data.

@@ -1,0 +1,43 @@
+export const metadata = {
+  slug: "building-scalable-data-pipelines",
+  title: "Building Scalable Data Pipelines",
+  description:
+    "A practical framework for growing pipeline capacity without sacrificing clarity, observability, or ownership.",
+  publishedAt: "2026-05-18",
+  readingTime: "7 min read",
+  category: "Data Engineering",
+};
+
+Scaling a data pipeline is rarely just a matter of adding compute. The difficult work is preserving predictable behavior as volume, source count, and organizational dependencies grow.
+
+## Start with the operating contract
+
+A production pipeline needs an explicit contract: expected arrival time, data shape, ownership, recovery behavior, and the consumers affected by failure. Without that contract, scaling simply creates a faster path to ambiguous incidents.
+
+```ts
+type DataContract = {
+  owner: string;
+  expectedBy: string;
+  freshnessMinutes: number;
+  requiredColumns: readonly string[];
+  recovery: "retry" | "quarantine" | "manual-review";
+};
+```
+
+## Separate movement from meaning
+
+Keep ingestion concerns separate from business transformations. Raw arrival, structural normalization, semantic modeling, and serving each have different failure modes and change rates. Clear boundaries make those differences visible.
+
+## Make replay a normal operation
+
+Idempotent writes and deterministic checkpoints make recovery routine rather than exceptional. A useful pipeline can answer three questions quickly:
+
+- What was the last complete unit of work?
+- Can that unit be processed again safely?
+- Which downstream products need to be refreshed?
+
+## Scale the feedback loop
+
+Throughput matters, but feedback speed often matters more. Add freshness, volume, schema, and distribution signals close to the point where data changes. Alert the owner with enough context to act, not just a generic failure message.
+
+The scalable architecture is the one a team can still understand at 2 a.m. Capacity is only one part of that outcome.

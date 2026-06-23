@@ -1,0 +1,4 @@
+ANTONIO GONZALEZ — RESUME PLACEHOLDER
+
+Replace this file with an approved PDF resume before publishing the portfolio.
+Update src/data/profile.ts if the filename changes.

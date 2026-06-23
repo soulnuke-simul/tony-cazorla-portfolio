@@ -1,0 +1,37 @@
+export const metadata = {
+  slug: "building-executive-analytics-dashboards",
+  title: "Building Executive Analytics Dashboards",
+  description:
+    "Principles for designing concise executive views that expose decisions, exceptions, and data confidence.",
+  publishedAt: "2026-02-05",
+  readingTime: "5 min read",
+  category: "Analytics",
+};
+
+An executive dashboard should reduce uncertainty around a decision. When it becomes a dense catalog of metrics, it pushes interpretation back onto the reader.
+
+## Begin with the decision cadence
+
+Weekly operating reviews, monthly planning, and real-time incident response need different information. Define who reviews the dashboard, what they decide, and how quickly the underlying signal changes.
+
+## Lead with exceptions
+
+Totals provide context. Exceptions direct attention. A useful view shows what moved outside expectation, how material the movement is, who owns it, and where supporting detail lives.
+
+```python
+def classify_exception(actual: float, target: float, tolerance: float) -> str:
+    variance = actual - target
+    if abs(variance) <= tolerance:
+        return "within-range"
+    return "above" if variance > 0 else "below"
+```
+
+## Make confidence visible
+
+Show data freshness, incomplete source coverage, and material quality warnings near the affected metric. Confidence should not be hidden in a separate technical page.
+
+## Preserve a consistent visual grammar
+
+Use color sparingly and consistently. Keep number formats stable. Align comparison periods. Put detail behind deliberate drill paths rather than compressing it into the first view.
+
+The best executive dashboard is not the one with the most analysis. It is the one that helps a team recognize the next important conversation.

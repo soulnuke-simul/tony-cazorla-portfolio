@@ -1,0 +1,11 @@
+.next
+coverage
+node_modules
+playwright-report
+pnpm-lock.yaml
+test-results
+docs/references
+AGENTS.md
+CODEX_PROMPTS.md
+DESIGN.md
+START_HERE.md

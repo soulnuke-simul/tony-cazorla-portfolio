@@ -1,0 +1,46 @@
+export const metadata = {
+  slug: "data-vault-2-in-practice",
+  title: "Data Vault 2.0 in Practice",
+  description:
+    "A grounded look at where Data Vault helps, the tradeoffs it introduces, and how to keep delivery pragmatic.",
+  publishedAt: "2026-03-12",
+  readingTime: "8 min read",
+  category: "Data Modeling",
+};
+
+Data Vault 2.0 is useful when integration history, auditability, and source change are central constraints. It is not a replacement for every analytical model, and using it well requires discipline.
+
+## Use the pattern for the right pressure
+
+Hubs stabilize business keys. Links preserve relationships. Satellites record descriptive history. Those structures are valuable when multiple source systems change independently and historical traceability matters.
+
+```sql
+merge into raw_vault.h_customer as target
+using stage.customer_keys as source
+on target.customer_hk = source.customer_hk
+when not matched then insert (
+  customer_hk,
+  customer_bk,
+  load_datetime,
+  record_source
+) values (
+  source.customer_hk,
+  source.customer_bk,
+  source.load_datetime,
+  source.record_source
+);
+```
+
+## Automate the repeated work
+
+Hashing, load timestamps, record sources, and effectivity patterns are deterministic. Generate them from metadata and test the generator. Hand-authoring every load multiplies inconsistency.
+
+## Keep consumers out of the raw vault
+
+The raw vault optimizes integration and history, not usability. Business vault logic and dimensional serving models should present clear definitions and query-friendly structures to consumers.
+
+## Name the tradeoffs
+
+The approach adds joins, objects, metadata, and learning cost. For a small, stable source landscape, a simpler pattern may be better. Architecture earns its place by addressing real change and audit pressures.
+
+Practical Data Vault delivery is less about maximal pattern compliance and more about preserving history while creating useful downstream products.
